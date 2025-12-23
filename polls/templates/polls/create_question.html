@@ -1,0 +1,45 @@
+<h2>Создать новый опрос</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {{ form.non_field_errors }}
+
+    <div>
+        <label>Заголовок:</label>
+        {{ form.title }}
+    </div>
+
+    <div>
+        <label>Краткое описание:</label>
+        {{ form.short_description }}
+    </div>
+
+    <div>
+        <label>Полное описание:</label>
+        {{ form.full_description }}
+    </div>
+
+    <div>
+        <label>Изображение (опционально):</label>
+        {{ form.image }}
+    </div>
+
+    <div>
+        <label>Время жизни (часы):</label>
+        {{ form.lifetime_hours }}
+        <small>{{ form.lifetime_hours.help_text }}</small>
+    </div>
+
+    <hr>
+    <h3>Варианты ответов</h3>
+
+    {{ form.choice1 }}
+    {{ form.choice2 }}
+    {{ form.choice3 }}
+    {{ form.choice4 }}
+
+    <br><br>
+    <button type="submit">Создать опрос</button>
+    <a href="{% url 'polls:index' %}" style="margin-left: 10px;">Отмена</a>
+</form>

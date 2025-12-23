@@ -1,0 +1,43 @@
+<h2>{{ question.title }}</h2>
+
+{% if question.image %}
+    <img src="{{ question.image.url }}" alt="Изображение к вопросу" style="max-width: 100%; height: auto;">
+    <br><br>
+{% endif %}
+
+<p>{{ question.full_description }}</p>
+<hr>
+
+{% if user_has_voted %}
+    <h3>Результаты:</h3>
+    <p>Всего голосов: {{ total_votes }}</p>
+    <ul>
+    {% for item in choices %}
+        <li>
+            <strong>{{ item.choice.choice_text }}</strong>
+            — {{ item.votes }} голосов ({{ item.percent }}%)
+            {% if item.is_user_choice %}
+                <em>(ваш выбор)</em>
+            {% endif %}
+        </li>
+    {% endfor %}
+    </ul>
+    <a href="{% url 'polls:index' %}">← Назад к опросам</a>
+
+{% else %}
+    {% if user.is_authenticated %}
+        <form action="{% url 'polls:vote' question.id %}" method="post">
+            {% csrf_token %}
+            {% for choice in question.choice_set.all %}
+                <div>
+                    <input type="radio" name="choice" id="choice{{ forloop.counter }}" value="{{ choice.id }}">
+                    <label for="choice{{ forloop.counter }}">{{ choice.choice_text }}</label>
+                </div>
+            {% endfor %}
+            <br>
+            <input type="submit" value="Проголосовать">
+        </form>
+    {% else %}
+        <p><a href="{% url 'polls:login' %}">Войдите</a>, чтобы проголосовать.</p>
+    {% endif %}
+{% endif %}

@@ -1,0 +1,16 @@
+<h2>Профиль</h2>
+
+<p>Пользователь: {{ request.user.username }}</p>
+
+{% if profile.avatar %}
+    <img src="{{ profile.avatar.url }}" alt="Аватар" width="100"><br><br>
+{% else %}
+    <p>Аватар не установлен.</p>
+{% endif %}
+
+<p><strong>О себе:</strong> {{ profile.bio|default:"Не указано" }}</p>
+
+<a href="{% url 'polls:edit_profile' %}">Редактировать профиль</a> |
+<a href="{% url 'polls:delete_profile' %}" style="color: #d9534f;">Удалить профиль</a> |
+<a href="{% url 'polls:logout' %}">Выйти</a>
+<a href="{% url 'polls:index' %}">Главная</a>

@@ -1,0 +1,41 @@
+<h2>Доступные опросы</h2>
+<a href="{% url 'polls:login' %}">Авторизация</a>
+
+{% if questions %}
+    {% for question in questions %}
+        <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 15px;">
+            <h3><a href="{% url 'polls:question_detail' question.id %}">{{ question.title }}</a></h3>
+            <p>{{ question.short_description }}</p>
+            {% if not question.is_active %}
+                <em style="color: red;">(просрочен, виден только админам)</em>
+            {% endif %}
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Нет доступных опросов.</p>
+{% endif %}
+
+<h1>Опросы</h1>
+
+{% if user.is_authenticated %}
+    <p><a href="{% url 'polls:create_question' %}">➕ Создать новый опрос</a></p>
+{% endif %}
+
+{% if questions %}
+    {% for question in questions %}
+        <div style="border: 1px solid #eee; padding: 15px; margin-bottom: 20px; border-radius: 5px;">
+            <h2>
+                <a href="{% url 'polls:question_detail' question.id %}">
+                    {{ question.title }}
+                </a>
+            </h2>
+            <p><em>{{ question.short_description }}</em></p>
+            
+            {% if not question.is_active %}
+                <span style="color: red; font-size: 0.9em;">⚠️ Просрочен (только для админов)</span>
+            {% endif %}
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Нет доступных опросов.</p>
+{% endif %}
